@@ -3,7 +3,7 @@ import { defineConfig, externalizeDepsPlugin } from "electron-vite";
 
 const shared = path.resolve(import.meta.dirname, "src/shared");
 
-// No renderer of our own: the window loads recordbase-client (see src/main/window.ts).
+// No renderer of our own: the window loads business-os-web (see src/main/window.ts).
 export default defineConfig({
   main: {
     plugins: [externalizeDepsPlugin()],

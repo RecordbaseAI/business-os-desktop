@@ -7,6 +7,9 @@ files:
   - out/**
   - package.json
 mac:
+  # Icon Composer source; electron-builder compiles it with actool (Xcode 26+)
+  # into Assets.car plus a legacy .icns fallback.
+  icon: build/icon.icon
   category: public.app-category.business
   target:
     - target: dmg

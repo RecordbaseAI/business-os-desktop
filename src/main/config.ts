@@ -8,7 +8,7 @@ function pick(...values: (string | undefined)[]): string | undefined {
   return values.map((v) => v?.trim()).find((v) => v);
 }
 
-/** recordbase-client origin. `RECORDBASE_CLIENT_URL` at runtime overrides the build-time value. */
+/** business-os-web origin. `RECORDBASE_CLIENT_URL` at runtime overrides the build-time value. */
 export function clientUrl(): string {
   return (
     pick(process.env.RECORDBASE_CLIENT_URL, import.meta.env.MAIN_VITE_RECORDBASE_CLIENT_URL) ??

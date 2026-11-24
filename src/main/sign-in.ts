@@ -157,3 +157,17 @@ export function openSignIn(owner: WebContents, rawUrl: string): Promise<SignInOp
     shell.openExternal(url.toString()).catch((error: Error) => settle(s, { error: error.message }));
   });
 }
+
+/**
+ * Wait for the browser to come back without opening anything: the redirect is
+ * baked into a link Supabase emailed (account confirmation, password reset), and
+ * the person opens it from their mail client.
+ */
+export function waitSignIn(owner: WebContents): Promise<SignInOpenResult> {
+  const s = session;
+  if (!s || s.ownerId !== owner.id) return Promise.resolve({ ok: false, error: "Sign-in wasn't started." });
+  return new Promise<SignInOpenResult>((resolve) => {
+    if (s.outcome) return resolve(toResult(s.outcome));
+    s.waiters.push((outcome) => resolve(toResult(outcome)));
+  });
+}

@@ -1,7 +1,7 @@
 import { app, BrowserWindow, Menu, type MenuItemConstructorOptions } from "electron";
 import { IPC, type DesktopCommand } from "@shared/ipc-contract";
 
-/** Tab commands are handled by recordbase-client's own tabs (lib/desktop-shell.ts). */
+/** Tab commands are handled by business-os-web's own tabs (lib/desktop-shell.ts). */
 export function sendCommand(command: DesktopCommand, win = BrowserWindow.getFocusedWindow()) {
   win?.webContents.send(IPC.command, command);
 }

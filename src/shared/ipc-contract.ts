@@ -1,4 +1,4 @@
-/** IPC between the main process and recordbase-client (through `src/preload/client.ts`). */
+/** IPC between the main process and business-os-web (through `src/preload/client.ts`). */
 
 export const IPC = {
   /** main → client: a menu / keyboard command for the client's tabs. */
@@ -15,10 +15,12 @@ export const IPC = {
 export const SIGN_IN = {
   begin: "recordbase:sign-in:begin",
   open: "recordbase:sign-in:open",
+  /** Wait for an emailed link (sign-up confirmation, password reset) to come back. */
+  wait: "recordbase:sign-in:wait",
   cancel: "recordbase:sign-in:cancel",
 } as const;
 
-/** Mirrors recordbase-client `DesktopCommand` (lib/desktop-shell.ts). */
+/** Mirrors business-os-web `DesktopCommand` (lib/desktop-shell.ts). */
 export type DesktopCommand =
   | { type: "new-tab" }
   | { type: "close-tab" }

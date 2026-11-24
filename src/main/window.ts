@@ -16,7 +16,7 @@ import { sendCommand } from "./menu";
 
 const PRELOAD = path.join(import.meta.dirname, "../preload/client.js");
 
-/** Web permissions recordbase-client may use (notifications, clipboard, calls). */
+/** Web permissions business-os-web may use (notifications, clipboard, calls). */
 const ALLOWED_PERMISSIONS = new Set([
   "notifications",
   "clipboard-read",
@@ -90,7 +90,7 @@ function attachContextMenu(contents: WebContents) {
   });
 }
 
-/** Where recordbase-client may take this window, and what goes to the browser instead. */
+/** Where business-os-web may take this window, and what goes to the browser instead. */
 function attachNavigationPolicy(win: BrowserWindow) {
   const contents = win.webContents;
 

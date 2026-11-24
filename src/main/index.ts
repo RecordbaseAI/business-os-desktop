@@ -1,9 +1,10 @@
+import path from "node:path";
 import { app, BrowserWindow, ipcMain, type IpcMainInvokeEvent, nativeTheme } from "electron";
 import { IPC, SIGN_IN, type ThemeSource } from "@shared/ipc-contract";
 import { isClientUrl } from "@shared/urls";
 import { clientUrl } from "./config";
 import { installMenu } from "./menu";
-import { beginSignIn, cancelSignIn, openSignIn } from "./sign-in";
+import { beginSignIn, cancelSignIn, openSignIn, waitSignIn } from "./sign-in";
 import { createWindow, installSessionPolicy } from "./window";
 
 const THEME_SOURCES = new Set<ThemeSource>(["system", "light", "dark"]);
@@ -18,7 +19,7 @@ function registerIpc() {
     if (THEME_SOURCES.has(source as ThemeSource)) nativeTheme.themeSource = source as ThemeSource;
   });
 
-  // Only recordbase-client pages may sign in.
+  // Only business-os-web pages may sign in.
   const fromClient = (event: IpcMainInvokeEvent) => isClientUrl(event.sender.getURL(), clientUrl());
   const refused = { ok: false as const, error: "Sign-in isn't available here." };
 
@@ -26,6 +27,7 @@ function registerIpc() {
   ipcMain.handle(SIGN_IN.open, (event, url: unknown) =>
     fromClient(event) && typeof url === "string" ? openSignIn(event.sender, url) : refused,
   );
+  ipcMain.handle(SIGN_IN.wait, (event) => (fromClient(event) ? waitSignIn(event.sender) : refused));
   ipcMain.handle(SIGN_IN.cancel, (event) => {
     if (fromClient(event)) cancelSignIn(event.sender);
   });
@@ -42,6 +44,11 @@ if (!app.requestSingleInstanceLock()) {
   });
 
   void app.whenReady().then(() => {
+    // Packaged builds get the icon from build/icon.icns; `pnpm dev` runs the
+    // stock Electron.app, so set the dock icon by hand.
+    if (!app.isPackaged && process.platform === "darwin") {
+      app.dock?.setIcon(path.join(app.getAppPath(), "build/icon.png"));
+    }
     installSessionPolicy();
     installMenu();
     registerIpc();

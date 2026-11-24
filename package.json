@@ -1,9 +1,9 @@
 {
-  "name": "recordbase-desktop",
+  "name": "business-os-desktop",
   "productName": "Recordbase",
   "version": "0.1.0",
   "private": true,
-  "description": "Recordbase desktop app: recordbase-client in a native window.",
+  "description": "Recordbase desktop app: business-os-web in a native window.",
   "main": "./out/main/index.js",
   "packageManager": "pnpm@11.3.0",
   "scripts": {

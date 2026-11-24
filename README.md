@@ -1,12 +1,12 @@
-# recordbase-desktop
+# business-os-desktop
 
-Electron app for [recordbase-client](../recordbase-client). The window loads the client directly, and the client's own tab bar (tabs, split view, chat tabs, drag to reorder or split) is the window's title bar, like orchestrator-desktop. On macOS the sidebar and tab bar are translucent over window vibrancy.
+Electron app for [business-os-web](../web). The window loads the client directly, and the client's own tab bar (tabs, split view, chat tabs, drag to reorder or split) is the window's title bar, like orchestrator-desktop. On macOS the sidebar and tab bar are translucent over window vibrancy.
 
 ## Run
 
 ```sh
 pnpm install
-pnpm --dir ../recordbase-client dev   # client on :3100
+pnpm --dir ../web dev   # client on :3100
 pnpm dev
 ```
 
@@ -27,9 +27,9 @@ If `pnpm dev` fails with `Electron uninstall`, run `node node_modules/electron/i
   - Tags `<html>` with `desktop-shell`, `platform-<os>`, `desktop-vibrancy` (macOS) and `desktop-full-screen`.
   - Exposes `window.recordbaseDesktop`: `onCommand`, `closeWindow` and `signIn`.
   - Reports the client's theme setting, so the vibrancy matches it.
-- **recordbase-client**:
+- **business-os-web**:
   - `lib/desktop-shell.ts`: the bridge.
-  - `src/styles/globals.css` ("recordbase-desktop window chrome"):
+  - `src/styles/globals.css` ("business-os-desktop window chrome"):
     - the tab bar is the drag region;
     - a 40px band at the top of the sidebar holds the traffic lights;
     - the first tab bar moves right when the sidebar is too narrow for them;

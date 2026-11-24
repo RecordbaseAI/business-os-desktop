@@ -1,6 +1,6 @@
 /**
- * Preload for recordbase-client in the app window. Exposes `window.recordbaseDesktop`
- * (see recordbase-client `lib/desktop-shell.ts`), tags <html> so the client styles
+ * Preload for business-os-web in the app window. Exposes `window.recordbaseDesktop`
+ * (see business-os-web `lib/desktop-shell.ts`), tags <html> so the client styles
  * the window chrome (`desktop-shell`, `platform-<os>`, `desktop-vibrancy`,
  * `desktop-full-screen`), and tells main which theme the client uses so the
  * window's vibrancy matches.
@@ -55,7 +55,7 @@ ipcRenderer.on(IPC.command, (_event, command: DesktopCommand) => {
 
 /* --- theme → native appearance -------------------------------------------- */
 
-// recordbase-client keeps its setting in localStorage (next-themes) and toggles
+// business-os-web keeps its setting in localStorage (next-themes) and toggles
 // `dark` / `light` on <html>. Follow the setting, not the class, so "system"
 // keeps tracking the OS.
 function themeSource(): ThemeSource {
@@ -82,7 +82,7 @@ withRoot((root) => {
 /* --- bridge ----------------------------------------------------------------- */
 
 contextBridge.exposeInMainWorld("recordbaseDesktop", {
-  version: 2,
+  version: 3,
   platform: process.platform,
   /** Menu / keyboard tab commands. Returns an unsubscribe function. */
   onCommand: (listener: unknown) => {
@@ -97,6 +97,7 @@ contextBridge.exposeInMainWorld("recordbaseDesktop", {
     begin: () => ipcRenderer.invoke(SIGN_IN.begin) as Promise<SignInBeginResult>,
     open: (url: unknown) =>
       ipcRenderer.invoke(SIGN_IN.open, typeof url === "string" ? url.slice(0, MAX_URL) : "") as Promise<SignInOpenResult>,
+    wait: () => ipcRenderer.invoke(SIGN_IN.wait) as Promise<SignInOpenResult>,
     cancel: () => ipcRenderer.invoke(SIGN_IN.cancel) as Promise<void>,
   },
 });
